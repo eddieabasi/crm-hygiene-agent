@@ -89,12 +89,12 @@ Prerequisites: Node.js 22+, npm. Postgres is optional for local mock mode.
 ```bash
 npm install
 cp .env.example .env.local
-# Mock mode needs no vendor keys. Optional dev login:
-#   admin@localhost / dev-admin-password
+# Mock mode needs no vendor keys. Dev login (empty ADMIN_PASSWORD_HASH):
+#   ADMIN_EMAIL when set, otherwise admin@localhost / dev-admin-password
 npm run dev
 ```
 
-Open http://localhost:3000, sign in, and choose **Run hygiene scan**. The scan uses the fixture portal (companies and contacts that cover the issue catalog) and writes nothing to HubSpot.
+Open http://localhost:3000, sign in with the email shown on the login banner (from `ADMIN_EMAIL`, or `admin@localhost` when unset), and choose **Run hygiene scan**. The scan uses the fixture portal (companies and contacts that cover the issue catalog) and writes nothing to HubSpot.
 
 Apply database migrations when `DATABASE_URL` is set:
 
@@ -162,7 +162,7 @@ Verify a domain, set `EMAIL_FROM`, and list recipients in `EMAIL_NOTIFY_TO` or i
 |---|---|
 | `APP_BASE_URL` | Links in Slack, email, and traces |
 | `AUTH_SECRET` | Session and email-token HMAC |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` | Dashboard login (bcrypt) |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` | Dashboard login (bcrypt). Mock mode with empty hash uses `ADMIN_EMAIL` or `admin@localhost` / `dev-admin-password` |
 | `DATABASE_URL` | Postgres. Empty uses the local JSON store |
 | `LLM_PROVIDER`, `XAI_API_KEY`, `XAI_BASE_URL`, `LLM_MODEL` | xAI Grok. Default model `grok-4.7` |
 | `HUBSPOT_ACCESS_TOKEN`, `HUBSPOT_PORTAL_ID` | HubSpot private app |

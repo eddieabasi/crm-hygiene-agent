@@ -21,9 +21,15 @@ export function devLoginEnabled(): boolean {
   return env.INTEGRATION_MODE === "mock" && !env.ADMIN_PASSWORD_HASH;
 }
 
+/** Email verifyAdmin accepts: ADMIN_EMAIL when set, otherwise the mock-mode default. */
+export function adminLoginEmail(): string {
+  const env = getEnv();
+  return env.ADMIN_EMAIL || (devLoginEnabled() ? DEV_EMAIL : "");
+}
+
 export async function verifyAdmin(email: string, password: string): Promise<boolean> {
   const env = getEnv();
-  const expectedEmail = env.ADMIN_EMAIL || (devLoginEnabled() ? DEV_EMAIL : "");
+  const expectedEmail = adminLoginEmail();
   const hash = env.ADMIN_PASSWORD_HASH || (devLoginEnabled() ? DEV_PASSWORD_HASH : "");
   if (!expectedEmail || !hash || email !== expectedEmail) return false;
   return bcrypt.compare(password, hash);
