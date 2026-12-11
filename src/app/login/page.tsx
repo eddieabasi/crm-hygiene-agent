@@ -5,16 +5,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const next = params.next || "/";
   const loginEmail = adminLoginEmail();
   return (
-    <main className="main" style={{ maxWidth: 480, margin: "10vh auto" }}>
+    <main className="main auth-card" id="main">
       <h1>Sign in</h1>
-      <p className="lede">The dashboard and mutating APIs require an admin session. Slack and cron use their own secrets.</p>
+      <p className="lede">Use the admin email and password for this workspace.</p>
       {devLoginEnabled() && loginEmail ? (
         <p className="banner">
           Mock mode dev login is {loginEmail} / {DEV_ADMIN_PASSWORD}. Uses ADMIN_EMAIL when set; otherwise admin@localhost.
           Set ADMIN_PASSWORD_HASH before production.
         </p>
       ) : null}
-      {params.error ? <p role="alert">{params.error}</p> : null}
+      {params.error ? <p className="alert" role="alert">{params.error}</p> : null}
       <form className="card" action="/api/auth/login" method="post">
         <input type="hidden" name="next" value={next} />
         <div className="field">
@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" autoComplete="current-password" required />
         </div>
-        <button className="btn" style={{ marginTop: 16 }} type="submit">Sign in</button>
+        <button className="btn" type="submit">Sign in</button>
       </form>
     </main>
   );

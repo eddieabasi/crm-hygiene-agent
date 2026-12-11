@@ -56,7 +56,7 @@ export function TraceExplorer(props: { runId: string; initial: TraceSpan[]; live
             ))}
           </select>
         </label>
-        <label>
+        <label className="check-label">
           <input type="checkbox" checked={errorsOnly} onChange={(event) => setErrorsOnly(event.target.checked)} /> Errors only
         </label>
         <a className="btn secondary" href={`/api/runs/${props.runId}/trace?download=1`}>Download JSON</a>

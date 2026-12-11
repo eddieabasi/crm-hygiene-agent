@@ -8,7 +8,7 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
   const status = params.status || "pending_approval";
   const store = await getStore();
   const proposals = await store.listProposals(
-    status === "all" ? {} : { status: status as "pending_approval" },
+    status === "all" || status === "blocked" ? {} : { status: status as "pending_approval" },
   );
   return (
     <Shell pathname="/approvals">
@@ -18,10 +18,15 @@ export default async function ApprovalsPage({ searchParams }: { searchParams: Pr
           <p className="lede">Proposals that need a person, plus the ones already decided.</p>
         </div>
       </div>
-      <div className="filters">
-        {["pending_approval", "approved", "rejected", "executed", "dry_run", "blocked"].map((item) => (
-          <Link key={item} className="badge" href={item === "blocked" ? "/approvals?status=all" : `/approvals?status=${item}`}>
-            {item.replaceAll("_", " ")}
+      <div className="filters" aria-label="Approval filters">
+        {["pending_approval", "approved", "rejected", "executed", "dry_run", "blocked", "all"].map((item) => (
+          <Link
+            key={item}
+            className="badge"
+            href={`/approvals?status=${item}`}
+            aria-current={status === item ? "page" : undefined}
+          >
+            {item === "all" ? "all" : item.replaceAll("_", " ")}
           </Link>
         ))}
       </div>

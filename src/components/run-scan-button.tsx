@@ -36,7 +36,7 @@ export function RunScanButton({ dryRunDefault = true }: { dryRunDefault?: boolea
       <button className="btn" type="button" onClick={start} disabled={pending}>
         {pending ? "Starting scan…" : "Run hygiene scan"}
       </button>
-      {error ? <p role="alert">{error}</p> : null}
+      {error ? <p className="alert" role="alert">{error}</p> : null}
     </div>
   );
 }

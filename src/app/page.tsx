@@ -28,39 +28,45 @@ export default async function OverviewPage() {
         <RunScanButton dryRunDefault={settings.dryRun} />
       </div>
       <section className="grid stats">
-        <Card className="stat"><strong>{runs.length}</strong><span>Recent runs</span></Card>
-        <Card className="stat"><strong>{pending.length}</strong><span>Open approvals</span></Card>
+        <Card className="stat"><Link href="/runs"><strong>{runs.length}</strong><span>Recent runs</span></Link></Card>
+        <Card className="stat"><Link href="/approvals"><strong>{pending.length}</strong><span>Open approvals</span></Link></Card>
         <Card className="stat"><strong>{auto}</strong><span>Auto or dry-run</span></Card>
         <Card className="stat"><strong>{approved}</strong><span>Approved path</span></Card>
       </section>
-      <div className="grid" style={{ gridTemplateColumns: "1.2fr 0.8fr", marginTop: 16 }}>
+      <div className="grid split" style={{ marginTop: 16 }}>
         <Card>
           <h2>Issues by type</h2>
           {Object.keys(byType).length === 0 ? <p className="empty">Run a scan to see the catalog.</p> : null}
           {Object.entries(byType).map(([type, count]) => (
-            <div key={type} style={{ display: "grid", gridTemplateColumns: "180px 1fr 32px", gap: 8, alignItems: "center", margin: "8px 0" }}>
+            <div key={type} className="issue-row">
               <span>{type.replaceAll("_", " ")}</span>
-              <div style={{ background: "#f0e7da", borderRadius: 99, height: 8 }}>
-                <div style={{ width: `${(count / max) * 100}%`, background: "#b85c38", height: 8, borderRadius: 99 }} />
+              <div className="bar-track">
+                <div className="bar-fill" style={{ width: `${(count / max) * 100}%` }} />
               </div>
               <span>{count}</span>
             </div>
           ))}
         </Card>
         <Card>
-          <h2>Open approvals</h2>
-          {pending.length === 0 ? <p>None waiting.</p> : null}
+          <div className="section-head">
+            <h2>Open approvals</h2>
+            <Link href="/approvals">View all</Link>
+          </div>
+          {pending.length === 0 ? <p className="empty">None waiting.</p> : null}
           {pending.slice(0, 6).map((proposal) => (
             <p key={proposal.id}>
-              <Link href={`/approvals/${proposal.id}`}>{proposal.issueType}</Link> <Badge value={proposal.severity} />
+              <Link href={`/approvals/${proposal.id}`}>{proposal.issueType.replaceAll("_", " ")}</Link> <Badge value={proposal.severity} />
             </p>
           ))}
         </Card>
       </div>
       <div className="card" style={{ marginTop: 16 }}>
-        <h2>Recent runs</h2>
+        <div className="section-head">
+          <h2>Recent runs</h2>
+          <Link href="/runs">View all</Link>
+        </div>
         {runs.length === 0 ? (
-          <Empty title="No runs yet" body="Start a dry-run scan against the fixture portal, or point the app at HubSpot." action={<RunScanButton dryRunDefault={settings.dryRun} />} />
+          <Empty title="No runs yet" body="Start a scan to review findings, proposals, and traces." action={<RunScanButton dryRunDefault={settings.dryRun} />} />
         ) : (
           <div className="table-wrap">
             <table>

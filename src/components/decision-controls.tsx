@@ -68,7 +68,8 @@ export function DecisionControls(props: { proposalId: string; changes: PropertyC
           Reject
         </button>
       </div>
-      {message ? <p role="alert">{message}</p> : null}
+      {props.disabled ? <p className="help">This proposal already has a decision.</p> : null}
+      {message ? <p className="alert" role="alert">{message}</p> : null}
     </form>
   );
 }

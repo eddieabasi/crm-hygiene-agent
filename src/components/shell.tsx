@@ -40,10 +40,10 @@ export async function Shell({ children, pathname }: { children: ReactNode; pathn
           ))}
         </nav>
         <div className="side-note">
-          <span>{flags.mode === "mock" ? "Fixture mode" : "Live integrations"}</span>
-          <span>{dryRun ? "Dry-run on" : "Dry-run off"}</span>
-          <span>{kill ? "Kill switch on" : "Kill switch off"}</span>
-          {user ? <span>{user.email}</span> : null}
+          <span className="status-chip">{flags.mode === "mock" ? "Fixture mode" : "Connected services"}</span>
+          <span className={dryRun ? "status-chip warn" : "status-chip"}>{dryRun ? "Dry-run on" : "Dry-run off"}</span>
+          <span className={kill ? "status-chip bad" : "status-chip"}>{kill ? "Kill switch on" : "Kill switch off"}</span>
+          {user ? <span className="side-email">{user.email}</span> : null}
           {user ? (
             <form action="/api/auth/logout" method="post">
               <button className="btn secondary" type="submit">Sign out</button>
@@ -51,7 +51,7 @@ export async function Shell({ children, pathname }: { children: ReactNode; pathn
           ) : null}
         </div>
       </aside>
-      <div className="main">
+      <div className="main" id="main">
         {flags.mode === "mock" ? (
           <div className="banner" role="status">
             Fixture mode is on. HubSpot, Notion, Slack, email, and the model use local stand-ins unless credentials are set and INTEGRATION_MODE=live.

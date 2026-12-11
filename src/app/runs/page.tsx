@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Shell } from "@/components/shell";
 import { Badge } from "@/components/ui";
+import { RunScanButton } from "@/components/run-scan-button";
 import { getStore } from "@/db";
+import { loadSettings } from "@/settings/load";
 
 export default async function RunsPage() {
-  const runs = await (await getStore()).listRuns(100);
+  const store = await getStore();
+  const runs = await store.listRuns(100);
+  const settings = await loadSettings(store);
   return (
     <Shell pathname="/runs">
       <div className="topbar">
@@ -12,6 +16,7 @@ export default async function RunsPage() {
           <h1>Runs</h1>
           <p className="lede">Every scan, whether it came from the dashboard, cron, or the API.</p>
         </div>
+        <RunScanButton dryRunDefault={settings.dryRun} />
       </div>
       <div className="card table-wrap">
         <table>
