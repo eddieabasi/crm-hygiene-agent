@@ -111,6 +111,8 @@ npm run scan
 
 `npm run seed` prints the fixture counts. `npm run scan` executes the graph in dry-run.
 
+To load labeled HubSpot records for approval and update coverage, set `HUBSPOT_ACCESS_TOKEN` and run `npm run seed:coverage`. The script reuses records that already exist. Results from the portal coverage pass are in [docs/crm-coverage-report.md](docs/crm-coverage-report.md).
+
 ## Integration setup
 
 ### HubSpot private app
