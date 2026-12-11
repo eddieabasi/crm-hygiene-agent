@@ -34,7 +34,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ propo
         <Badge value={proposal.risk} />
         <span>confidence {proposal.confidence.toFixed(2)}</span>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: "1.2fr 0.8fr" }}>
+      <div className="grid split">
         <div className="card">
           <h2>Diff</h2>
           <DiffList changes={proposal.changes} />

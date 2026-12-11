@@ -49,6 +49,7 @@ export default async function RunDetailPage({ params }: { params: Promise<{ runI
             ))}
           </tbody>
         </table>
+        {findings.length === 0 ? <p className="empty">No findings recorded for this run.</p> : null}
       </div>
       <div className="card table-wrap" style={{ marginTop: 16 }}>
         <h2>Proposals</h2>
@@ -66,6 +67,7 @@ export default async function RunDetailPage({ params }: { params: Promise<{ runI
             ))}
           </tbody>
         </table>
+        {proposals.length === 0 ? <p className="empty">No proposals recorded for this run.</p> : null}
       </div>
     </Shell>
   );

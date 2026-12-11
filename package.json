@@ -17,6 +17,7 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "notion:setup": "tsx scripts/setup-notion.ts",
     "seed": "tsx scripts/seed-fixtures.ts",
+    "seed:coverage": "tsx scripts/seed-coverage-records.ts",
     "scan": "tsx scripts/run-local.ts"
   },
   "engines": {

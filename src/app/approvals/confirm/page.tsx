@@ -7,10 +7,10 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
   const payload = token ? await readEmailActionToken(token, authSecret()) : null;
   const proposal = payload ? await (await getStore()).getProposal(payload.proposalId) : null;
   return (
-    <main className="main" style={{ maxWidth: 640, margin: "8vh auto" }}>
+    <main className="main auth-card" id="main" style={{ maxWidth: 640 }}>
       <h1>Confirm decision</h1>
       <p className="lede">This page does not change anything until you submit. The link is signed, expires, and works once.</p>
-      {!payload || !proposal ? <p role="alert">This link is invalid or expired.</p> : (
+      {!payload || !proposal ? <p className="alert" role="alert">This link is invalid or expired.</p> : (
         <form className="card" action="/api/approvals/email-confirm" method="post">
           <input type="hidden" name="token" value={token} />
           <p>{proposal.issueType} on {proposal.objectIds.join(", ")}</p>

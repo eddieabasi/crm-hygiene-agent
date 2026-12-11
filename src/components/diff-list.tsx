@@ -7,8 +7,8 @@ export function DiffList({ changes }: { changes: PropertyChange[] }) {
       {changes.map((change) => (
         <div className="diff-row" key={`${change.objectId}-${change.property}`}>
           <b>{change.property}</b>
-          <div className="before">{change.before || "empty"}</div>
-          <div className="after">{change.after || "empty"}</div>
+          <div className="before"><span className="diff-label">Before</span>{change.before || "empty"}</div>
+          <div className="after"><span className="diff-label">After</span>{change.after || "empty"}</div>
         </div>
       ))}
     </div>
